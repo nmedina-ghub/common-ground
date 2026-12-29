@@ -1,8 +1,15 @@
+
 from students import (
     add_student,
     view_students,
     search_students,
     filter_by_cohort
+)
+
+from events import (
+    create_event,
+    view_events,
+    filter_events_by_audience
 )
 
 
@@ -16,6 +23,24 @@ def display_student(student):
     print(f"Currently learning: {student['learning']}")
     print(f"Needs help with: {student['needs_help']}")
     print(f"Availability: {', '.join(student['availability'])}")
+    print("------------------------------")
+
+
+def display_event(event):
+    """Display one community event."""
+
+    print("\n------------------------------")
+    print(f"Event: {event['name']}")
+    print(f"Description: {event['description']}")
+    print(f"Type: {event['event_type']}")
+    print(f"Date: {event['date']} ({event['day']})")
+    print(f"Time: {event['time']}")
+    print(f"Location: {event['location']}")
+    print(f"Open to: {event['audience']}")
+
+    if event["common_ground_day"]:
+        print("Common Ground Day: YES")
+
     print("------------------------------")
 
 
@@ -69,6 +94,69 @@ def create_profile():
         print(f"\nError: {error}")
 
 
+def create_new_event():
+    """Collect information and create a community event."""
+
+    print("\n--- Create Community Event ---")
+
+    name = input("Event name: ")
+    description = input("Event description: ")
+
+    print("\nChoose event type:")
+    print("1. Project Collaboration")
+    print("2. Social Meetup")
+
+    event_choice = input("Enter 1 or 2: ").strip()
+
+    if event_choice == "1":
+        event_type = "Project Collaboration"
+    elif event_choice == "2":
+        event_type = "Social Meetup"
+    else:
+        print("Invalid event type.")
+        return
+
+    date = input("Event date (YYYY-MM-DD): ")
+    time = input("Event time: ")
+    location = input("Event location: ")
+
+    print("\nWho can attend?")
+    print("1. Data Analytics")
+    print("2. Software Engineering")
+    print("3. Both cohorts")
+
+    audience_choice = input("Enter 1, 2, or 3: ").strip()
+
+    if audience_choice == "1":
+        audience = "Data Analytics"
+    elif audience_choice == "2":
+        audience = "Software Engineering"
+    elif audience_choice == "3":
+        audience = "Both"
+    else:
+        print("Invalid audience selection.")
+        return
+
+    try:
+        event = create_event(
+            name,
+            description,
+            event_type,
+            date,
+            time,
+            location,
+            audience
+        )
+
+        print(f"\nEvent created: {event['name']}!")
+
+        if event["common_ground_day"]:
+            print("This event is on a Common Ground Day!")
+
+    except ValueError as error:
+        print(f"\nError: {error}")
+
+
 def show_all_students():
     """Display every student profile."""
 
@@ -95,6 +183,45 @@ def find_student():
 
     for student in matches:
         display_student(student)
+
+
+def show_all_events():
+    """Display all community events."""
+
+    events = view_events()
+
+    if not events:
+        print("\nNo events found.")
+        return
+
+    for event in events:
+        display_event(event)
+
+
+def show_cohort_events():
+    """Display events available to a selected fellowship."""
+
+    print("\n1. Data Analytics")
+    print("2. Software Engineering")
+
+    choice = input("Choose a fellowship: ").strip()
+
+    if choice == "1":
+        audience = "Data Analytics"
+    elif choice == "2":
+        audience = "Software Engineering"
+    else:
+        print("Invalid selection.")
+        return
+
+    events = filter_events_by_audience(audience)
+
+    if not events:
+        print("\nNo events found for this fellowship.")
+        return
+
+    for event in events:
+        display_event(event)
 
 
 def show_cohort():
@@ -134,7 +261,10 @@ def main():
         print("2. View all students")
         print("3. Search students")
         print("4. Filter by fellowship")
-        print("5. Exit")
+        print("5. Create community event")
+        print("6. View all events")
+        print("7. Filter events by fellowship")
+        print("8. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -147,10 +277,16 @@ def main():
         elif choice == "4":
             show_cohort()
         elif choice == "5":
+            create_new_event()
+        elif choice == "6":
+            show_all_events()
+        elif choice == "7":
+            show_cohort_events()
+        elif choice == "8":
             print("\nThanks for using COMMON GROUND!")
             break
         else:
-            print("\nInvalid option. Please choose 1-5.")
+            print("\nInvalid option. Please choose 1-8.")
 
 
 if __name__ == "__main__":
