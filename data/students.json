@@ -1,0 +1,18 @@
+[
+    {
+        "student_id": 1,
+        "name": "Alex Rivera",
+        "cohort": "Data Analytics",
+        "skills": [
+            "Python",
+            "Excel",
+            "Pandas"
+        ],
+        "learning": "Data visualization",
+        "needs_help": "HTML and CSS",
+        "availability": [
+            "Monday after class",
+            "Thursday after class"
+        ]
+    }
+]
