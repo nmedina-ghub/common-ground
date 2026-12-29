@@ -1,11 +1,20 @@
+
 import json
 from pathlib import Path
 from datetime import datetime
 
 DATA_FILE = Path(__file__).parent / "data" / "events.json"
 
-VALID_EVENT_TYPES = ["Project Collaboration", "Social Meetup"]
-VALID_AUDIENCES = ["Data Analytics", "Software Engineering", "Both"]
+VALID_EVENT_TYPES = [
+    "Project Collaboration",
+    "Social Meetup"
+]
+
+VALID_AUDIENCES = [
+    "Data Analytics",
+    "Software Engineering",
+    "Both"
+]
 
 
 def load_events():
@@ -21,12 +30,14 @@ def load_events():
 def save_events(events):
     """Save events to the JSON file."""
 
+    DATA_FILE.parent.mkdir(exist_ok=True)
+
     with open(DATA_FILE, "w") as file:
         json.dump(events, file, indent=4)
 
 
 def create_event(name, description, event_type, date, time, location, audience):
-    """Create and save a new community event."""
+    """Create and save a community event."""
 
     events = load_events()
 
@@ -39,26 +50,27 @@ def create_event(name, description, event_type, date, time, location, audience):
     if audience not in VALID_AUDIENCES:
         raise ValueError("Invalid audience.")
 
-    # Check that the date follows YYYY-MM-DD.
     try:
         event_date = datetime.strptime(date, "%Y-%m-%d")
     except ValueError:
         raise ValueError("Enter the date as YYYY-MM-DD.")
 
-    if not time.strip():
-        raise ValueError("Event time cannot be empty.")
+    try:
+        datetime.strptime(time, "%I:%M %p")
+    except ValueError:
+        raise ValueError("Enter the time like 3:00 PM.")
 
     if not location.strip():
         raise ValueError("Event location cannot be empty.")
 
-    # Identify Monday and Thursday collaboration days.
-    weekday = event_date.strftime("%A")
-    common_ground_day = weekday in ["Monday", "Thursday"]
-
     if events:
-        event_id = max(event["event_id"] for event in events) + 1
+        event_id = max(
+            event["event_id"] for event in events
+        ) + 1
     else:
         event_id = 1
+
+    weekday = event_date.strftime("%A")
 
     new_event = {
         "event_id": event_id,
@@ -67,10 +79,10 @@ def create_event(name, description, event_type, date, time, location, audience):
         "event_type": event_type,
         "date": date,
         "day": weekday,
-        "time": time.strip(),
+        "time": time.strip().upper(),
         "location": location.strip(),
         "audience": audience,
-        "common_ground_day": common_ground_day
+        "common_ground_day": weekday in ["Monday", "Thursday"]
     }
 
     events.append(new_event)

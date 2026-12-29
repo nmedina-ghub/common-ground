@@ -3,10 +3,12 @@ import json
 from pathlib import Path
 from datetime import datetime
 
-# Find the data folder relative to this Python file.
 DATA_FILE = Path(__file__).parent / "data" / "students.json"
 
-VALID_COHORTS = ["Data Analytics", "Software Engineering"]
+VALID_COHORTS = [
+    "Data Analytics",
+    "Software Engineering"
+]
 
 VALID_DAYS = [
     "Monday",
@@ -32,6 +34,8 @@ def load_students():
 def save_students(students):
     """Save student profiles to the JSON file."""
 
+    DATA_FILE.parent.mkdir(exist_ok=True)
+
     with open(DATA_FILE, "w") as file:
         json.dump(students, file, indent=4)
 
@@ -39,26 +43,35 @@ def save_students(students):
 def validate_availability(availability):
     """Check that availability days and times are valid."""
 
+    if not isinstance(availability, list) or not availability:
+        raise ValueError("Enter at least one available day.")
+
+    selected_days = []
+
     for available_time in availability:
 
         if not isinstance(available_time, dict):
-            raise ValueError("Availability must use the new day and time format.")
+            raise ValueError("Availability must include a day and times.")
 
-        if available_time["day"] not in VALID_DAYS:
-            raise ValueError("Invalid day of the week. Choose a full day name.")
+        day = available_time.get("day")
+        start_time = available_time.get("start_time")
+        end_time = available_time.get("end_time")
+
+        if day not in VALID_DAYS:
+            raise ValueError("Invalid day of the week.")
+
+        if day in selected_days:
+            raise ValueError("You selected the same day more than once.")
+
+        selected_days.append(day)
 
         try:
-            start = datetime.strptime(
-                available_time["start_time"], "%I:%M %p"
-            )
+            start = datetime.strptime(start_time, "%I:%M %p")
+            end = datetime.strptime(end_time, "%I:%M %p")
 
-            end = datetime.strptime(
-                available_time["end_time"], "%I:%M %p"
-            )
-
-        except ValueError:
+        except (ValueError, TypeError):
             raise ValueError(
-                "Invalid time. Use a format like 3:00 PM or 10:30 AM."
+                "Use a time format like 3:00 PM or 10:30 AM."
             )
 
         if start >= end:
@@ -78,9 +91,10 @@ def add_student(name, cohort, skills, learning, needs_help, availability):
 
     validate_availability(availability)
 
-    # Give the new student a unique ID.
     if students:
-        student_id = max(student["student_id"] for student in students) + 1
+        student_id = max(
+            student["student_id"] for student in students
+        ) + 1
     else:
         student_id = 1
 

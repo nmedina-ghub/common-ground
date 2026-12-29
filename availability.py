@@ -2,7 +2,6 @@
 from students import view_students
 from datetime import datetime
 
-# Days when both fellowships are in the building.
 COMMON_GROUND_DAYS = ["Monday", "Thursday"]
 
 DAYS_OF_WEEK = [
@@ -43,36 +42,40 @@ def find_shared_availability():
         data_analytics = []
         software_engineering = []
 
-        # Find students from each fellowship available on this day.
         for student in students:
 
             for available_time in student["availability"]:
 
-                if available_time["day"] == day:
+                # Ignore old availability entries that use plain text.
+                if not isinstance(available_time, dict):
+                    continue
 
-                    start = datetime.strptime(
-                        available_time["start_time"], "%I:%M %p"
-                    )
+                if available_time["day"] != day:
+                    continue
 
-                    end = datetime.strptime(
-                        available_time["end_time"], "%I:%M %p"
-                    )
+                start = datetime.strptime(
+                    available_time["start_time"], "%I:%M %p"
+                )
 
-                    if student["cohort"] == "Data Analytics":
-                        data_analytics.append({
-                            "name": student["name"],
-                            "start": start,
-                            "end": end
-                        })
+                end = datetime.strptime(
+                    available_time["end_time"], "%I:%M %p"
+                )
 
-                    elif student["cohort"] == "Software Engineering":
-                        software_engineering.append({
-                            "name": student["name"],
-                            "start": start,
-                            "end": end
-                        })
+                if student["cohort"] == "Data Analytics":
+                    data_analytics.append({
+                        "name": student["name"],
+                        "start": start,
+                        "end": end
+                    })
 
-        # Compare availability between the two fellowships.
+                elif student["cohort"] == "Software Engineering":
+                    software_engineering.append({
+                        "name": student["name"],
+                        "start": start,
+                        "end": end
+                    })
+
+        # Compare students from both fellowships.
         for da_student in data_analytics:
 
             for se_student in software_engineering:
@@ -87,7 +90,6 @@ def find_shared_availability():
                     se_student["end"]
                 )
 
-                # Save the time if both students are available.
                 if overlap_start < overlap_end:
 
                     shared_times.append({
