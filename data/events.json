@@ -1,14 +1,14 @@
 [
     {
         "event_id": 1,
-        "name": "Cross-Cohort Python Meetup",
-        "description": "Share Python knowledge and work on small projects together.",
+        "name": "Cross-Cohort Project Discussion",
+        "description": "DA and SWE students work together on a beginner-friendly Python project and share coding tips.",
         "event_type": "Project Collaboration",
-        "date": "2027-01-04",
-        "day": "Monday",
-        "time": "3:00 PM",
+        "date": "2027-01-22",
+        "day": "Friday",
+        "time": "5:00 PM",
         "location": "Marcy Lab School",
         "audience": "Both",
-        "common_ground_day": true
+        "common_ground_day": false
     }
 ]

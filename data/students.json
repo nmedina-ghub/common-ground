@@ -8,11 +8,49 @@
             "Excel",
             "Pandas"
         ],
-        "learning": "Data visualization",
+        "learning": "Data Visualization",
         "needs_help": "HTML and CSS",
         "availability": [
-            "Monday after class",
-            "Thursday after class"
+            {
+                "day": "Monday",
+                "start_time": "4:30 PM",
+                "end_time": "6:00 PM"
+            },
+            {
+                "day": "Thursday",
+                "start_time": "4:30 PM",
+                "end_time": "7:00 PM"
+            }
+        ]
+    },
+    {
+        "student_id": 2,
+        "name": "Jordan Lee",
+        "cohort": "Software Engineering",
+        "skills": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Git"
+        ],
+        "learning": "Python and backend development",
+        "needs_help": "Data analysis and Pandas",
+        "availability": [
+            {
+                "day": "Monday",
+                "start_time": "4:30 PM",
+                "end_time": "6:00 PM"
+            },
+            {
+                "day": "Tuesday",
+                "start_time": "4:30 PM",
+                "end_time": "7:00 PM"
+            },
+            {
+                "day": "Thursday",
+                "start_time": "4:30 PM",
+                "end_time": "7:00 PM"
+            }
         ]
     }
 ]

@@ -1,10 +1,22 @@
+
 import json
 from pathlib import Path
+from datetime import datetime
 
 # Find the data folder relative to this Python file.
 DATA_FILE = Path(__file__).parent / "data" / "students.json"
 
 VALID_COHORTS = ["Data Analytics", "Software Engineering"]
+
+VALID_DAYS = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+]
 
 
 def load_students():
@@ -24,6 +36,35 @@ def save_students(students):
         json.dump(students, file, indent=4)
 
 
+def validate_availability(availability):
+    """Check that availability days and times are valid."""
+
+    for available_time in availability:
+
+        if not isinstance(available_time, dict):
+            raise ValueError("Availability must use the new day and time format.")
+
+        if available_time["day"] not in VALID_DAYS:
+            raise ValueError("Invalid day of the week. Choose a full day name.")
+
+        try:
+            start = datetime.strptime(
+                available_time["start_time"], "%I:%M %p"
+            )
+
+            end = datetime.strptime(
+                available_time["end_time"], "%I:%M %p"
+            )
+
+        except ValueError:
+            raise ValueError(
+                "Invalid time. Use a format like 3:00 PM or 10:30 AM."
+            )
+
+        if start >= end:
+            raise ValueError("End time must be after start time.")
+
+
 def add_student(name, cohort, skills, learning, needs_help, availability):
     """Create and save a new student profile."""
 
@@ -34,6 +75,8 @@ def add_student(name, cohort, skills, learning, needs_help, availability):
 
     if cohort not in VALID_COHORTS:
         raise ValueError("Invalid fellowship.")
+
+    validate_availability(availability)
 
     # Give the new student a unique ID.
     if students:
@@ -85,7 +128,6 @@ def filter_by_cohort(cohort):
     """Return students from a specific fellowship."""
 
     students = load_students()
-
     matches = []
 
     for student in students:
