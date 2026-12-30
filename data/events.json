@@ -1,14 +1,47 @@
 [
     {
         "event_id": 1,
-        "name": "Cross-Cohort Project Discussion",
-        "description": "DA and SWE students work together on a beginner-friendly Python project and share coding tips.",
+        "name": "Frontend & Backend Coding Workshop",
+        "description": "Work on a beginner-friendly coding challenge, practice frontend and backend concepts, and share development tips.",
         "event_type": "Project Collaboration",
-        "date": "2027-01-22",
-        "day": "Friday",
-        "time": "5:00 PM",
+        "date": "2027-01-05",
+        "day": "Tuesday",
+        "start_time": "4:30 PM",
+        "end_time": "7:00 PM",
         "location": "Marcy Lab School",
-        "audience": "Both",
-        "common_ground_day": false
+        "host_name": "Jordan Lee",
+        "cohort_audience": "Software Engineering",
+        "common_ground_day": false,
+        "responses": []
+    },
+    {
+        "event_id": 2,
+        "name": "Python & Data Visualization Study Session",
+        "description": "Practice Python, explore datasets, and work together on creating visualizations using Matplotlib.",
+        "event_type": "Project Collaboration",
+        "date": "2027-01-06",
+        "day": "Wednesday",
+        "start_time": "5:30 PM",
+        "end_time": "7:00 PM",
+        "location": "Marcy Lab School",
+        "host_name": "Alex Rivera",
+        "cohort_audience": "Data Analytics",
+        "common_ground_day": false,
+        "responses": []
+    },
+    {
+        "event_id": 3,
+        "name": "Cross Cohort Meetup",
+        "description": "Meet students from both fellowships, share current projects, exchange skills, and find opportunities to collaborate.",
+        "event_type": "Social Meetup",
+        "date": "2027-01-07",
+        "day": "Thursday",
+        "start_time": "5:00 PM",
+        "end_time": "8:00 PM",
+        "location": "Marcy Lab School",
+        "host_name": "Nicholas Medina",
+        "cohort_audience": "Both",
+        "common_ground_day": true,
+        "responses": []
     }
 ]

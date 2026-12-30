@@ -52,5 +52,37 @@
                 "end_time": "7:00 PM"
             }
         ]
+    },
+    {
+        "student_id": 3,
+        "name": "Nicholas Medina",
+        "cohort": "Data Analytics",
+        "skills": [
+            "Python",
+            "Pandas",
+            "Git",
+            "Matplotlib",
+            "Numpy",
+            "Seaborn"
+        ],
+        "learning": "Data Visualization",
+        "needs_help": "HTML, CSS, JavaScript",
+        "availability": [
+            {
+                "day": "Monday",
+                "start_time": "5:00 PM",
+                "end_time": "7:00 PM"
+            },
+            {
+                "day": "Wednesday",
+                "start_time": "5:00 PM",
+                "end_time": "6:30 PM"
+            },
+            {
+                "day": "Thursday",
+                "start_time": "5:00 PM",
+                "end_time": "7:00 PM"
+            }
+        ]
     }
 ]

@@ -9,7 +9,9 @@ from students import (
 from events import (
     create_event,
     view_events,
-    filter_events_by_audience
+    filter_events_by_cohort_audience,
+    respond_to_event,
+    get_event_attendance
 )
 
 from availability import (
@@ -33,6 +35,7 @@ def display_student(student):
     """Display one student profile."""
 
     print("\n------------------------------")
+    print(f"Student ID: {student['student_id']}")
     print(f"Name: {student['name']}")
     print(f"Fellowship: {student['cohort']}")
     print(f"Skills: {', '.join(student['skills'])}")
@@ -80,7 +83,6 @@ def create_profile():
     learning = input("What are you currently learning? ")
     needs_help = input("What would you like help with? ")
 
-    # Collect availability for multiple days.
     availability = []
 
     print("\n--- Enter Availability ---")
@@ -114,7 +116,6 @@ def create_profile():
         print("Invalid selection. Enter day numbers from 1 to 7.")
         return
 
-    # Collect a time range for each selected day.
     for day_number in selected_days:
 
         day = DAYS[day_number - 1]
@@ -135,7 +136,6 @@ def create_profile():
             "end_time": end_time.upper()
         })
 
-    # Turn comma-separated skills into a list.
     skills = [
         skill.strip()
         for skill in skills.split(",")
@@ -153,6 +153,7 @@ def create_profile():
         )
 
         print(f"\nProfile created for {student['name']}!")
+        print(f"Your student ID is: {student['student_id']}")
 
     except ValueError as error:
         print(f"\nError: {error}")
@@ -224,8 +225,8 @@ def add_community_event():
 
     print("\n--- Create Community Event ---")
 
-    name = input("Event name: ")
-    description = input("Event description: ")
+    name = input("Event name: ").strip()
+    description = input("Event description: ").strip()
 
     print("\nChoose event type:")
     print("1. Project Collaboration")
@@ -242,24 +243,26 @@ def add_community_event():
         return
 
     date = input("Event date (YYYY-MM-DD): ").strip()
-    time = input("Event time (example: 3:00 PM): ").strip()
-    location = input("Event location: ")
+    start_time = input("Start time (example: 3:00 PM): ").strip()
+    end_time = input("End time (example: 5:00 PM): ").strip()
+    location = input("Event location: ").strip()
+    host_name = input("Event host name: ").strip()
 
-    print("\nWho is this event for?")
+    print("\nChoose cohort audience:")
     print("1. Data Analytics")
     print("2. Software Engineering")
-    print("3. Both fellowships")
+    print("3. Both")
 
     audience_choice = input("Enter 1, 2, or 3: ").strip()
 
     if audience_choice == "1":
-        audience = "Data Analytics"
+        cohort_audience = "Data Analytics"
     elif audience_choice == "2":
-        audience = "Software Engineering"
+        cohort_audience = "Software Engineering"
     elif audience_choice == "3":
-        audience = "Both"
+        cohort_audience = "Both"
     else:
-        print("Invalid audience selection.")
+        print("Invalid cohort audience.")
         return
 
     try:
@@ -268,9 +271,11 @@ def add_community_event():
             description,
             event_type,
             date,
-            time,
+            start_time,
+            end_time,
             location,
-            audience
+            host_name,
+            cohort_audience
         )
 
         print(f"\nEvent created: {event['name']}")
@@ -283,7 +288,7 @@ def add_community_event():
 
 
 def show_events():
-    """Display all community events."""
+    """Display all community events and attendance."""
 
     events = view_events()
 
@@ -295,14 +300,26 @@ def show_events():
 
     for event in events:
 
+        attendance = get_event_attendance(event["event_id"])
+
         print("\n------------------------------")
+        print(f"Event ID: {event['event_id']}")
         print(f"Event: {event['name']}")
         print(f"Description: {event['description']}")
         print(f"Type: {event['event_type']}")
         print(f"Date: {event['date']} ({event['day']})")
-        print(f"Time: {event['time']}")
+        print(
+            f"Time: {event.get('start_time', 'Not provided')} - "
+            f"{event.get('end_time', 'Not provided')}"
+        )
         print(f"Location: {event['location']}")
-        print(f"Audience: {event['audience']}")
+        print(f"Host: {event.get('host_name', 'Not provided')}")
+        print(f"Cohort Audience: {event['cohort_audience']}")
+
+        print("\nAttendance:")
+        print(f"Yes: {attendance['Yes']}")
+        print(f"Maybe: {attendance['Maybe']}")
+        print(f"No: {attendance['No']}")
 
         if event["common_ground_day"]:
             print("Common Ground Day: Yes")
@@ -320,27 +337,35 @@ def show_events_by_cohort():
     choice = input("Enter 1 or 2: ").strip()
 
     if choice == "1":
-        audience = "Data Analytics"
+        cohort_audience = "Data Analytics"
     elif choice == "2":
-        audience = "Software Engineering"
+        cohort_audience = "Software Engineering"
     else:
         print("Invalid selection.")
         return
 
-    events = filter_events_by_audience(audience)
+    events = filter_events_by_cohort_audience(cohort_audience)
 
     if not events:
         print("\nNo events found for this fellowship.")
         return
 
-    print(f"\n--- Events for {audience} ---")
+    print(f"\n--- Events for {cohort_audience} ---")
 
     for event in events:
-        print(f"\nEvent: {event['name']}")
+
+        print("\n------------------------------")
+        print(f"Event ID: {event['event_id']}")
+        print(f"Event: {event['name']}")
         print(f"Date: {event['date']} ({event['day']})")
-        print(f"Time: {event['time']}")
+        print(
+            f"Time: {event.get('start_time', 'Not provided')} - "
+            f"{event.get('end_time', 'Not provided')}"
+        )
+        print(f"Host: {event.get('host_name', 'Not provided')}")
         print(f"Location: {event['location']}")
-        print(f"Audience: {event['audience']}")
+        print(f"Cohort Audience: {event['cohort_audience']}")
+        print("------------------------------")
 
 
 def show_availability():
@@ -404,6 +429,102 @@ def show_shared_availability():
             print("Common Ground Day!")
 
 
+def rsvp_to_event():
+    """Allow a student with a profile to respond to an event."""
+
+    students = view_students()
+    events = view_events()
+
+    if not students:
+        print("\nNo student profiles found. Create a profile first.")
+        return
+
+    if not events:
+        print("\nNo events are available.")
+        return
+
+    print("\n--- Select Your Student Profile ---")
+
+    for student in students:
+        print(
+            f"{student['student_id']}. "
+            f"{student['name']} - {student['cohort']}"
+        )
+
+    try:
+        student_id = int(input("\nEnter your student ID: "))
+    except ValueError:
+        print("Enter a valid student ID.")
+        return
+
+    print("\n--- Available Events ---")
+
+    for event in events:
+        print(f"{event['event_id']}. {event['name']}")
+
+    try:
+        event_id = int(input("\nEnter the event ID: "))
+    except ValueError:
+        print("Enter a valid event ID.")
+        return
+
+    print("\nChoose your response:")
+    print("1. Yes")
+    print("2. Maybe")
+    print("3. No")
+
+    choice = input("Enter 1, 2, or 3: ").strip()
+
+    if choice == "1":
+        response = "Yes"
+    elif choice == "2":
+        response = "Maybe"
+    elif choice == "3":
+        response = "No"
+    else:
+        print("Invalid response.")
+        return
+
+    try:
+        saved_response = respond_to_event(
+            event_id,
+            student_id,
+            response
+        )
+
+        print(f"\nYour response has been saved: {saved_response}")
+
+    except ValueError as error:
+        print(f"\nError: {error}")
+
+
+def show_event_attendance():
+    """Display attendance counts for a selected event."""
+
+    events = view_events()
+
+    if not events:
+        print("\nNo events found.")
+        return
+
+    print("\n--- Select an Event ---")
+
+    for event in events:
+        print(f"{event['event_id']}. {event['name']}")
+
+    try:
+        event_id = int(input("\nEnter the event ID: "))
+        attendance = get_event_attendance(event_id)
+
+        print("\n--- Event Attendance ---")
+        print(f"Yes: {attendance['Yes']}")
+        print(f"Maybe: {attendance['Maybe']}")
+        print(f"No: {attendance['No']}")
+
+    except ValueError as error:
+        print(f"\nError: {error}")
+
+
 def main():
     """Display the main menu and run the program."""
 
@@ -422,7 +543,9 @@ def main():
         print("7. Filter events by fellowship")
         print("8. View student availability")
         print("9. Find shared availability")
-        print("10. Exit")
+        print("10. RSVP to an event")
+        print("11. View event attendance")
+        print("12. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -454,11 +577,17 @@ def main():
             show_shared_availability()
 
         elif choice == "10":
+            rsvp_to_event()
+
+        elif choice == "11":
+            show_event_attendance()
+
+        elif choice == "12":
             print("\nThank you for using COMMON GROUND!")
             break
 
         else:
-            print("\nInvalid menu selection. Choose 1-10.")
+            print("\nInvalid menu selection. Choose 1-12.")
 
 
 if __name__ == "__main__":

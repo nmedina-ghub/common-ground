@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from datetime import datetime
+from students import view_students
 
 DATA_FILE = Path(__file__).parent / "data" / "events.json"
 
@@ -10,11 +11,13 @@ VALID_EVENT_TYPES = [
     "Social Meetup"
 ]
 
-VALID_AUDIENCES = [
+VALID_COHORT_AUDIENCES = [
     "Data Analytics",
     "Software Engineering",
     "Both"
 ]
+
+VALID_RESPONSES = ["Yes", "Maybe", "No"]
 
 
 def load_events():
@@ -24,7 +27,17 @@ def load_events():
         return []
 
     with open(DATA_FILE, "r") as file:
-        return json.load(file)
+        events = json.load(file)
+
+    # Add new fields to older events so they still work.
+    for event in events:
+        if "cohort_audience" not in event:
+            event["cohort_audience"] = event.get("audience", "Both")
+
+        if "responses" not in event:
+            event["responses"] = []
+
+    return events
 
 
 def save_events(events):
@@ -36,7 +49,17 @@ def save_events(events):
         json.dump(events, file, indent=4)
 
 
-def create_event(name, description, event_type, date, time, location, audience):
+def create_event(
+    name,
+    description,
+    event_type,
+    date,
+    start_time,
+    end_time,
+    location,
+    host_name,
+    cohort_audience
+):
     """Create and save a community event."""
 
     events = load_events()
@@ -47,8 +70,14 @@ def create_event(name, description, event_type, date, time, location, audience):
     if event_type not in VALID_EVENT_TYPES:
         raise ValueError("Invalid event type.")
 
-    if audience not in VALID_AUDIENCES:
-        raise ValueError("Invalid audience.")
+    if cohort_audience not in VALID_COHORT_AUDIENCES:
+        raise ValueError("Invalid cohort audience.")
+
+    if not host_name.strip():
+        raise ValueError("Host name cannot be empty.")
+
+    if not location.strip():
+        raise ValueError("Event location cannot be empty.")
 
     try:
         event_date = datetime.strptime(date, "%Y-%m-%d")
@@ -56,12 +85,13 @@ def create_event(name, description, event_type, date, time, location, audience):
         raise ValueError("Enter the date as YYYY-MM-DD.")
 
     try:
-        datetime.strptime(time, "%I:%M %p")
+        start = datetime.strptime(start_time, "%I:%M %p")
+        end = datetime.strptime(end_time, "%I:%M %p")
     except ValueError:
-        raise ValueError("Enter the time like 3:00 PM.")
+        raise ValueError("Use a time format like 3:00 PM.")
 
-    if not location.strip():
-        raise ValueError("Event location cannot be empty.")
+    if start >= end:
+        raise ValueError("End time must be after start time.")
 
     if events:
         event_id = max(
@@ -79,10 +109,13 @@ def create_event(name, description, event_type, date, time, location, audience):
         "event_type": event_type,
         "date": date,
         "day": weekday,
-        "time": time.strip().upper(),
+        "start_time": start_time.strip().upper(),
+        "end_time": end_time.strip().upper(),
         "location": location.strip(),
-        "audience": audience,
-        "common_ground_day": weekday in ["Monday", "Thursday"]
+        "host_name": host_name.strip(),
+        "cohort_audience": cohort_audience,
+        "common_ground_day": weekday in ["Monday", "Thursday"],
+        "responses": []
     }
 
     events.append(new_event)
@@ -97,14 +130,95 @@ def view_events():
     return load_events()
 
 
-def filter_events_by_audience(audience):
-    """Find events for a specific fellowship."""
+def filter_events_by_cohort_audience(cohort_audience):
+    """Find events available to a selected fellowship."""
 
     events = load_events()
     matches = []
 
     for event in events:
-        if event["audience"] == audience or event["audience"] == "Both":
+        if (
+            event["cohort_audience"] == cohort_audience
+            or event["cohort_audience"] == "Both"
+        ):
             matches.append(event)
 
     return matches
+
+
+def respond_to_event(event_id, student_id, response):
+    """Save or update a student's event response."""
+
+    students = view_students()
+    events = load_events()
+
+    # Make sure the student has an existing profile.
+    student = None
+
+    for person in students:
+        if person["student_id"] == student_id:
+            student = person
+            break
+
+    if student is None:
+        raise ValueError("Student profile not found.")
+
+    if response not in VALID_RESPONSES:
+        raise ValueError("Choose Yes, Maybe, or No.")
+
+    # Find the selected event.
+    selected_event = None
+
+    for event in events:
+        if event["event_id"] == event_id:
+            selected_event = event
+            break
+
+    if selected_event is None:
+        raise ValueError("Event not found.")
+
+    # Check whether this student already responded.
+    existing_response = None
+
+    for saved_response in selected_event["responses"]:
+        if saved_response["student_id"] == student_id:
+            existing_response = saved_response
+            break
+
+    if existing_response:
+        existing_response["response"] = response
+    else:
+        selected_event["responses"].append({
+            "student_id": student_id,
+            "student_name": student["name"],
+            "response": response
+        })
+
+    save_events(events)
+
+    return response
+
+
+def get_event_attendance(event_id):
+    """Count Yes, Maybe, and No responses for an event."""
+
+    events = load_events()
+
+    for event in events:
+        if event["event_id"] == event_id:
+
+            attendance = {
+                "Yes": 0,
+                "Maybe": 0,
+                "No": 0
+            }
+
+            for saved_response in event["responses"]:
+                response = saved_response["response"]
+
+                if response in attendance:
+                    attendance[response] += 1
+
+            return attendance
+
+    raise ValueError("Event not found.")
