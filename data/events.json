@@ -42,6 +42,33 @@
         "host_name": "Nicholas Medina",
         "cohort_audience": "Both",
         "common_ground_day": true,
-        "responses": []
+        "responses": [
+            {
+                "student_id": 4,
+                "student_name": "Taylor Bennett",
+                "response": "Yes"
+            }
+        ]
+    },
+    {
+        "event_id": 4,
+        "name": "Python Portfolio Project Workshop",
+        "description": "Work together on beginner-friendly Python projects and learn how to showcase projects on GitHub.",
+        "event_type": "Project Collaboration",
+        "date": "2027-01-11",
+        "day": "Monday",
+        "start_time": "4:30 PM",
+        "end_time": "6:45 PM",
+        "location": "Marcy Lab School",
+        "host_name": "Taylor Bennett",
+        "cohort_audience": "Both",
+        "common_ground_day": true,
+        "responses": [
+            {
+                "student_id": 5,
+                "student_name": "James Marco",
+                "response": "Yes"
+            }
+        ]
     }
 ]

@@ -1,0 +1,16 @@
+[
+    {
+        "account_id": 1,
+        "username": "teststudent",
+        "password_salt": "3d91696351ae23dc27e7464256026f18",
+        "password_hash": "a30ab3c8373fe86ed157421ac71c6cb8e9276727fef9ef957beb2b16b2d8bcc4",
+        "student_id": 4
+    },
+    {
+        "account_id": 2,
+        "username": "teststudentswe",
+        "password_salt": "52d822570c1e511f02f79b3bff05082e",
+        "password_hash": "ef34249a0ea6d66bfb62db0a3c00a3dcc267d4daa2fc49d59ba20dc989fc1969",
+        "student_id": 5
+    }
+]

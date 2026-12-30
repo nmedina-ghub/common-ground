@@ -29,13 +29,28 @@ def load_events():
     with open(DATA_FILE, "r") as file:
         events = json.load(file)
 
-    # Add new fields to older events so they still work.
+    # Keep older event records compatible with the current code.
     for event in events:
+
         if "cohort_audience" not in event:
             event["cohort_audience"] = event.get("audience", "Both")
 
         if "responses" not in event:
             event["responses"] = []
+
+        if "host_name" not in event:
+            event["host_name"] = "Not provided"
+
+        if "start_time" not in event:
+            event["start_time"] = "Not provided"
+
+        if "end_time" not in event:
+            event["end_time"] = "Not provided"
+
+        if "common_ground_day" not in event:
+            event["common_ground_day"] = (
+                event.get("day") in ["Monday", "Thursday"]
+            )
 
     return events
 
@@ -43,7 +58,7 @@ def load_events():
 def save_events(events):
     """Save events to the JSON file."""
 
-    DATA_FILE.parent.mkdir(exist_ok=True)
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     with open(DATA_FILE, "w") as file:
         json.dump(events, file, indent=4)
@@ -81,13 +96,13 @@ def create_event(
 
     try:
         event_date = datetime.strptime(date, "%Y-%m-%d")
-    except ValueError:
+    except (ValueError, TypeError):
         raise ValueError("Enter the date as YYYY-MM-DD.")
 
     try:
         start = datetime.strptime(start_time, "%I:%M %p")
         end = datetime.strptime(end_time, "%I:%M %p")
-    except ValueError:
+    except (ValueError, TypeError):
         raise ValueError("Use a time format like 3:00 PM.")
 
     if start >= end:
@@ -133,6 +148,9 @@ def view_events():
 def filter_events_by_cohort_audience(cohort_audience):
     """Find events available to a selected fellowship."""
 
+    if cohort_audience not in VALID_COHORT_AUDIENCES[:2]:
+        raise ValueError("Choose a valid fellowship.")
+
     events = load_events()
     matches = []
 
@@ -152,7 +170,7 @@ def respond_to_event(event_id, student_id, response):
     students = view_students()
     events = load_events()
 
-    # Make sure the student has an existing profile.
+    # Find the student's existing profile.
     student = None
 
     for person in students:
@@ -177,6 +195,15 @@ def respond_to_event(event_id, student_id, response):
     if selected_event is None:
         raise ValueError("Event not found.")
 
+    # Make sure the student's fellowship can attend.
+    if (
+        selected_event["cohort_audience"] != "Both"
+        and selected_event["cohort_audience"] != student["cohort"]
+    ):
+        raise ValueError(
+            "This event is not available to your fellowship."
+        )
+
     # Check whether this student already responded.
     existing_response = None
 
@@ -186,6 +213,7 @@ def respond_to_event(event_id, student_id, response):
             break
 
     if existing_response:
+        # Update the response instead of creating a duplicate.
         existing_response["response"] = response
     else:
         selected_event["responses"].append({

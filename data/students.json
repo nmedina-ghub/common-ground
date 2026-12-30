@@ -84,5 +84,64 @@
                 "end_time": "7:00 PM"
             }
         ]
+    },
+    {
+        "student_id": 4,
+        "name": "Taylor Bennett",
+        "cohort": "Data Analytics",
+        "skills": [
+            "Python",
+            "Google Sheets",
+            "Statistics"
+        ],
+        "learning": "NumPy and Matplotlib",
+        "needs_help": "Software Development and Git",
+        "availability": [
+            {
+                "day": "Monday",
+                "start_time": "4:30 PM",
+                "end_time": "5:30 PM"
+            },
+            {
+                "day": "Wednesday",
+                "start_time": "4:30 PM",
+                "end_time": "6:30 PM"
+            },
+            {
+                "day": "Thursday",
+                "start_time": "4:30 PM",
+                "end_time": "7:00 PM"
+            }
+        ]
+    },
+    {
+        "student_id": 5,
+        "name": "James Marco",
+        "cohort": "Software Engineering",
+        "skills": [
+            "Python",
+            "HTML",
+            "CSS",
+            "Git"
+        ],
+        "learning": "JavaScript, Backend Development",
+        "needs_help": "Data Analysis, Pandas",
+        "availability": [
+            {
+                "day": "Monday",
+                "start_time": "4:30 PM",
+                "end_time": "6:00 PM"
+            },
+            {
+                "day": "Tuesday",
+                "start_time": "4:30 PM",
+                "end_time": "6:30 PM"
+            },
+            {
+                "day": "Thursday",
+                "start_time": "4:30 PM",
+                "end_time": "7:00 PM"
+            }
+        ]
     }
 ]
