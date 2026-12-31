@@ -4,90 +4,68 @@ A student-centered platform connecting Marcy Lab School's Data Analytics and Sof
 
 ## About the Project
 
-COMMON GROUND is an early mockup and Python-based prototype designed to help Data Analytics (DA) and Software Engineering (SWE) Fellows at Marcy Lab School connect outside their individual cohorts.
+COMMON GROUND is a Python-based prototype designed to help Data Analytics (DA) and Software Engineering (SWE) Fellows connect outside their individual cohorts.
 
-The idea is to create a shared space where students can meet one another, exchange skills, ask for help, discover collaboration opportunities, and build relationships across both fellowships.
+The goal is to create a shared space where students can meet, exchange skills, ask for help, discover collaboration opportunities, and build relationships.
 
-This version establishes the foundation of the platform through student accounts, profiles, community events, RSVPs, and shared availability.
-
-The current project is a starting point, not the final vision. The long-term goal is to expand COMMON GROUND into a more complete platform with additional features and a more developed user experience.
+The current version includes student accounts, profiles, community events, RSVPs, and shared availability. It is an early foundation for a larger platform, not the final product.
 
 ## Features
 
-### 1. Student Accounts and Authentication
-
-- Register an account using a username and password.
-- Log in and log out of an account.
-- Create a student profile after registering.
+### 1. Accounts and Authentication
+- Register, log in, and log out.
+- Create a student profile after registration.
 - Connect each account to one student profile.
-- Return to the correct student dashboard when logging back in.
-- Switch between accounts by logging out and signing in again.
-- Validate usernames, passwords, and duplicate account registrations.
-- Store passwords as salted PBKDF2-HMAC-SHA256 hashes instead of plain text.
+- Return to a personalized dashboard when logging in.
+- Switch between accounts.
+- Validate usernames, passwords, and duplicate registrations.
+- Store passwords using salted PBKDF2-HMAC-SHA256 hashes.
 
 ### 2. Student Profiles
-
 - Create a profile with a name and fellowship.
-- Select Data Analytics or Software Engineering.
-- Share skills that you can offer other students.
-- List current learning goals.
-- Identify subjects or skills where you would like help.
-- Add availability for multiple days of the week.
-- View all student profiles.
-- Search for students by name or skill.
-- Filter students by fellowship.
+- Share skills, learning goals, and areas where help is needed.
+- Add availability for multiple days and time ranges.
+- View, search, and filter student profiles.
 
 ### 3. Community Events
-
-- Create Project Collaboration or Social Meetup events.
-- Choose whether an event is for Data Analytics, Software Engineering, or both fellowships.
-- Include an event description, date, start time, end time, and location.
-- Automatically assign the logged-in student as the event host.
-- View all community events.
-- Filter events based on fellowship.
-- Allow students to RSVP using their own student profiles.
-- Choose Yes, Maybe, or No as an RSVP response.
-- Update an existing RSVP without creating duplicate responses.
-- View attendance totals for each event.
+- Create Project Collaboration and Social Meetup events.
+- Set the event audience to DA, SWE, or both fellowships.
+- Add descriptions, dates, times, and locations.
+- Automatically assign the logged-in student as host.
+- View and filter events by fellowship.
+- RSVP using your own student profile with Yes, Maybe, or No.
+- Update existing RSVPs and view attendance totals.
 
 ### 4. Student Availability
-
-- Add availability for multiple days of the week.
-- Enter specific start and end times for each available day.
-- View student availability across both fellowships.
-- Compare Data Analytics and Software Engineering schedules.
-- Identify overlapping time ranges between students from different fellowships.
+- Enter availability for multiple days.
+- View schedules across both fellowships.
+- Compare schedules to find overlapping time ranges.
 - Highlight Monday and Thursday as Common Ground Days.
 
 ### 5. Automated Testing
+The project uses Python's built-in `unittest` framework to test authentication, student profiles, and events.
 
-- Use Python's built-in `unittest` framework.
-- Test authentication and account management.
-- Test student profile creation, searching, and validation.
-- Test event creation, filtering, RSVP responses, and attendance.
-- Check that invalid information is rejected.
-- Use temporary test data to avoid changing the project's regular JSON data files during automated tests.
-
-The project currently includes 25 automated tests:
+**25 automated tests currently pass:**
 - 11 authentication tests.
 - 8 event tests.
 - 6 student tests.
 
+Tests cover account management, profile creation and validation, event creation, filtering, RSVPs, and attendance.
+
 ## Technologies Used
 
 - **Python 3** – Main programming language.
-- **JSON** – Stores student accounts, profiles, events, and RSVP information.
-- **Git** – Tracks project changes and development history.
-- **GitHub** – Hosts the repository and manages version control.
+- **JSON** – Stores accounts, profiles, events, and RSVP information.
+- **Git** – Tracks development changes.
+- **GitHub** – Hosts the project repository.
 - **Python unittest** – Runs automated tests.
 
-The project currently uses Python's standard library and does not require additional third-party packages.
+The project uses Python's standard library and does not currently require third-party packages.
 
 ## Project Structure
 
 ```text
 common-ground/
-│
 ├── data/
 │   ├── accounts.json
 │   ├── events.json
@@ -110,28 +88,21 @@ common-ground/
 └── students.py
 ```
 
-### Folder Descriptions
+### Main Python Files
 
-- **data/** – Stores account information, student profiles, event information, and RSVP responses in JSON files.
-- **docs/** – Contains project documentation and the development build log.
-- **tests/** – Contains automated tests for authentication, student profiles, and events.
-
-### Python File Descriptions
-
-- **authentication.py** – Handles account registration, login, password hashing, and connections between accounts and student profiles.
-- **availability.py** – Displays student availability and identifies overlapping time slots between the two fellowships.
-- **events.py** – Handles event creation, event filtering, RSVP responses, and attendance tracking.
-- **main.py** – Runs the program, manages registration and login, and displays the student dashboard.
-- **students.py** – Handles student profile creation, profile searching, fellowship filtering, and availability validation.
+- **authentication.py** – Handles registration, login, password hashing, and account-to-profile connections.
+- **students.py** – Manages student profiles, searching, fellowship filtering, and availability validation.
+- **events.py** – Handles event creation, filtering, RSVPs, and attendance.
+- **availability.py** – Displays availability and finds overlapping schedules.
+- **main.py** – Runs the program and manages the login process and student dashboard.
 
 ## Getting Started
 
 ### Requirements
+- Python 3 installed.
+- Git installed.
 
-- Python 3 installed on your computer.
-- Git installed to clone the repository.
-
-No additional Python packages are currently required.
+No additional Python packages are required.
 
 ### 1. Clone the Repository
 
@@ -151,59 +122,50 @@ cd common-ground
 python3 main.py
 ```
 
-Follow the terminal prompts to register a new account or log in with an existing account.
-
-After registering, you will be prompted to create your student profile.
+Follow the terminal prompts to register or log in. New users will be prompted to create a student profile after registering.
 
 ### 4. Run the Automated Tests
 
-From the main project folder, run:
+From the project folder, run:
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-Python will run the automated tests and display whether each test passes or fails.
+The terminal will display the results of each test.
 
 ## Data Storage and Limitations
 
-COMMON GROUND currently uses JSON files to save information between program runs.
+COMMON GROUND uses JSON files to save information between program runs:
 
-The three main data files are:
+- `accounts.json` – Account usernames, password salts, password hashes, and linked student IDs.
+- `students.json` – Student profiles, skills, learning goals, help requests, and availability.
+- `events.json` – Community events and RSVP responses.
 
-- `accounts.json` – Stores usernames, password salts, password hashes, and linked student IDs.
-- `students.json` – Stores student profiles, skills, learning goals, help requests, and availability.
-- `events.json` – Stores community events and student RSVP responses.
+This version runs locally in the terminal. It does not use a shared online database, so information does not automatically synchronize between different computers.
 
-Because this is a local prototype, the data is stored on the computer running the program. It is not connected to a shared online database, so information does not automatically synchronize between different users' computers.
-
-The repository uses sample and test records. Real student information and real passwords should not be entered into this public prototype.
+This prototype is not intended for real student accounts or sensitive personal information. The repository uses fictional sample data for testing.
 
 ## Project Status and Future Development
 
-COMMON GROUND is currently an early-stage, local command-line mockup. It serves as a proof of concept for the platform's main ideas and demonstrates how its core features could work.
-
-This version establishes the foundation for a larger project, but it is not the final product.
+The current version is an early-stage command-line prototype that demonstrates the main features of COMMON GROUND.
 
 Future development could include:
-
 - A graphical, web-based interface and dashboard.
-- More ways for students to discover and connect with other fellows.
-- Expanded peer-support and skill-sharing features.
+- More ways to discover students and connect across fellowships.
+- Expanded peer support and skill sharing.
 - Additional event planning and collaboration tools.
-- Direct communication between students.
-- Notifications and event reminders.
-- More complete student profile management.
-- A shared online system that allows students to access the platform from different devices.
+- Direct student communication and notifications.
+- A shared online system accessible from different devices.
 
-These are potential future features and are not currently implemented.
+These features are ideas for future development and are not currently implemented.
 
-The goal is to continue building on this foundation and eventually develop COMMON GROUND into a more complete student-centered platform.
+The goal is to build on the current foundation and eventually create a more complete student-centered platform.
 
 ## Development Process
 
-This project was developed through hands-on Python practice, testing, debugging, and AI-assisted learning.
+I developed this project through hands-on Python practice, testing, debugging, and AI-assisted learning.
 
-AI tools were used as a learning resource to help understand programming concepts, troubleshoot errors, and explore possible solutions. Code suggestions were reviewed, tested, and adjusted before being included in the project.
+I used AI tools to understand concepts, troubleshoot errors, and explore solutions. I reviewed and tested suggestions before using them in the project.
 
-The `docs/BUILD_LOG.md` file is intended to document the development process, including decisions, challenges, changes, and lessons learned.
+The [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) file documents my development sessions, decisions, challenges, and lessons learned.
