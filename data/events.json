@@ -68,6 +68,32 @@
                 "student_id": 5,
                 "student_name": "James Marco",
                 "response": "Yes"
+            },
+            {
+                "student_id": 6,
+                "student_name": "Mary Joshuas",
+                "response": "Yes"
+            }
+        ]
+    },
+    {
+        "event_id": 5,
+        "name": "Industry City Kickback",
+        "description": "Take a break from studying and coding! Join fellow Data Analytics and Software Engineering students for a relaxed social meetup at Industry City. Explore the shops, grab a snack or drink, meet new people, and connect with students outside your fellowship.",
+        "event_type": "Social Meetup",
+        "date": "2027-01-14",
+        "day": "Thursday",
+        "start_time": "5:00 PM",
+        "end_time": "7:00 PM",
+        "location": "Industry City, 220 36th Street, Brooklyn, NY 11232",
+        "host_name": "Mary Joshuas",
+        "cohort_audience": "Both",
+        "common_ground_day": true,
+        "responses": [
+            {
+                "student_id": 4,
+                "student_name": "Taylor Bennett",
+                "response": "Yes"
             }
         ]
     }

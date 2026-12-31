@@ -12,5 +12,12 @@
         "password_salt": "52d822570c1e511f02f79b3bff05082e",
         "password_hash": "ef34249a0ea6d66bfb62db0a3c00a3dcc267d4daa2fc49d59ba20dc989fc1969",
         "student_id": 5
+    },
+    {
+        "account_id": 3,
+        "username": "teststudent3",
+        "password_salt": "faf6bacce9afde8f8f0298250de63708",
+        "password_hash": "0abd8d0909cc20d48e91c043e68209205c39c52d615cc8bc7114e2f00bb98d15",
+        "student_id": 6
     }
 ]

@@ -143,5 +143,41 @@
                 "end_time": "7:00 PM"
             }
         ]
+    },
+    {
+        "student_id": 6,
+        "name": "Mary Joshuas",
+        "cohort": "Software Engineering",
+        "skills": [
+            "Python",
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Git & Github"
+        ],
+        "learning": "Backend Development, APIs, Database Fundamentals",
+        "needs_help": "Pandas, Data Visualization, Statistics",
+        "availability": [
+            {
+                "day": "Monday",
+                "start_time": "4:30 PM",
+                "end_time": "7:30 PM"
+            },
+            {
+                "day": "Tuesday",
+                "start_time": "5:00 PM",
+                "end_time": "6:45 PM"
+            },
+            {
+                "day": "Wednesday",
+                "start_time": "4:30 PM",
+                "end_time": "6:30 PM"
+            },
+            {
+                "day": "Thursday",
+                "start_time": "4:30 PM",
+                "end_time": "7:30 PM"
+            }
+        ]
     }
 ]
